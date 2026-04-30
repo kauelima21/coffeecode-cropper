@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "coffeecode-cropper"
+version = "1.0.0"
+description = "Easy Python image thumbnail manager with on-disk cache and WebP output. Python fork of robsonvleite/cropper (PHP)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Kaue Leal", email = "kaue.lima@totvs.com.br" },
+]
+keywords = [
+    "thumbnail",
+    "image",
+    "crop",
+    "resize",
+    "webp",
+    "cache",
+    "coffeecode",
+    "fastapi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kauelima21/coffeecode-cropper"
+"Original PHP" = "https://github.com/robsonvleite/cropper"
+Issues = "https://github.com/kauelima21/coffeecode-cropper/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/coffeecode_cropper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
